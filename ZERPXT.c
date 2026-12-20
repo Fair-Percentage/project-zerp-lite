@@ -307,6 +307,7 @@ void make_field(void){
 		int check[8][2];
 		x = points[i][0] + 1;
 		y = points[i][1];
+		if (x == WIDTH) continue;
 		check[0][0] = x + 1;  check[0][1] = y + 1;
 		check[1][0] = x - 1;  check[1][1] = y - 1;
 		check[2][0] = x - 1;  check[2][1] = y + 1;
@@ -380,12 +381,11 @@ int main(void){
 	while (1){
 		gotoxy(1, 13); cputs("");
 		if (!legacy_mode) printf(
-			" WASD or arrows - move; B - use charge; L - retry; Q or ESC - quit;\n"
-			" H or F1 - tips; V - sound; ENTER - key repeat; SPACE - wait.");
+			" WASD or arrows - move; B - use charge; L - retry; Q or ESC - quit;\n H or F1");
 		else printf(
-			" WASD - move; B - use charge; L - retry; Q - quit;                 \n"
-			" H - tips; V - sound; ENTER - key repeat; SPACE - wait.      ");
+			" WASD - move; B - use charge; L - retry; Q - quit;                 \n H");
 		
+		cputs(" - tips; V - sound; ENTER - key repeat; SPACE - wait.      ");
 		if (mptr == 0) textcolor(YELLOW);
 		gotoxy(19,18);cputs(mptr == 0 ? "> PLAY TUTORIAL <" : "  PLAY TUTORIAL  ");
 		textcolor(LIGHTGRAY);
